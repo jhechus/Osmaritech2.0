@@ -66,6 +66,7 @@ const SERVICE_KEYWORDS: Record<string, string[]> = {
 };
 
 const PACKAGE_KEYWORDS: Record<string, string[]> = {
+  'recepcion-al-dia': ['clinica', 'dentista', 'dental', 'consultorio', 'pacientes', 'bandeja'],
   'presencia-web': ['paquete presencia web', 'pagina informativa', 'paquete basico'],
   'landing-venta': ['paquete landing', 'paquete de venta', 'paquete para vender'],
   'web-mantenimiento': ['paquete mantenimiento', 'web mas mantenimiento', 'paquete con soporte'],
@@ -90,7 +91,7 @@ const STATIC_ENTRIES: KnowledgeEntry[] = [
       'precio', 'costo', 'cuanto cuesta', 'cuanto sale', 'tarifa', 'cotizacion', 'presupuesto',
       'pesos', 'dolares', 'usd', 'mxn', 'con cuanto', 'me alcanza', 'que me recomiendan con'
     ],
-    answer: 'No manejamos una tarifa fija publicada porque el costo varía según el alcance del proyecto (secciones, funcionalidades, etc). Cuéntanos tu presupuesto aproximado por WhatsApp y te decimos qué opción se ajusta mejor — el paquete Presencia Web o una Landing de Venta suelen ser el punto de entrada más accesible.',
+    answer: 'Para páginas y sistemas no manejamos una tarifa fija publicada porque el costo varía según el alcance del proyecto (secciones, funcionalidades, etc). Cuéntanos tu presupuesto aproximado por WhatsApp y te decimos qué opción se ajusta mejor — el paquete Presencia Web o una Landing de Venta suelen ser el punto de entrada más accesible.',
     cta: [
       { label: 'Ver paquetes', type: 'route', value: '/paquetes' },
       { label: 'Cotizar por WhatsApp', type: 'whatsapp', value: WA_LINK }
@@ -121,7 +122,7 @@ const STATIC_ENTRIES: KnowledgeEntry[] = [
   },
   {
     keywords: ['paquetes', 'que paquetes tienen', 'planes', 'opciones de paquete'],
-    answer: 'Tenemos 4 paquetes: Presencia Web, Landing de Venta, Web + Mantenimiento y Sistema Web. Cada uno pensado para una necesidad distinta. Puedes ver el detalle completo de cada uno en la sección Paquetes.',
+    answer: 'Tenemos 5 paquetes: Recepción al Día (para clínicas dentales), Presencia Web, Landing de Venta, Web + Mantenimiento y Sistema Web. Cada uno pensado para una necesidad distinta. Puedes ver el detalle completo de cada uno en la sección Paquetes.',
     cta: [{ label: 'Ver paquetes', type: 'route', value: '/paquetes' }]
   },
   {
@@ -164,7 +165,7 @@ export class ChatbotComponent implements AfterViewChecked {
     ...PACKAGES.map(p => ({
       keywords: [p.name.toLowerCase(), ...(PACKAGE_KEYWORDS[p.id] ?? [])],
       answer: `${p.name} — ${p.tagline}. ${p.description}`,
-      cta: [{ label: 'Ver paquetes', type: 'route' as const, value: '/paquetes' }]
+      cta: [{ label: p.link ? 'Ver cómo funciona' : 'Ver paquetes', type: 'route' as const, value: p.link ?? '/paquetes' }]
     }))
   ].map(entry => ({ ...entry, keywords: entry.keywords.map(normalize) }));
 

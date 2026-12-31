@@ -8,4 +8,6 @@ export interface Package {
   accent?: 'cyan' | 'violet' | 'mint';
   highlighted?: boolean;
   badge?: string;
+  /** Página propia del paquete. Sin ella, el botón lleva a Contacto. */
+  link?: string;
 }

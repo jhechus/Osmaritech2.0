@@ -39,6 +39,11 @@
 }
 .stats strong { display: block; font-size: clamp(2rem, 4vw, 3rem); color: var(--ink); letter-spacing: 0; text-transform: none; margin-bottom: 0.35rem; }
 
+/* ---------- Páginas web ---------- */
+.hero-demo { min-width: 0; }
+.web-intro { padding-block: clamp(6rem, 11vw, 9rem) clamp(2rem, 4vw, 3rem); overflow: hidden; }
+.web-title { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+
 /* ---------- Marquesina ---------- */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 1.4rem 0; background: var(--bg-2); transform: rotate(-1.5deg) scale(1.02); }
 .marquee-track { display: flex; width: max-content; }

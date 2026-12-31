@@ -5,7 +5,13 @@ export const routes: Routes = [
     path: '',
     loadComponent: () => import('./pages/home/home.page'),
     title: 'Osmaritech — Diseño y Desarrollo Web Profesional',
-    data: { description: 'Páginas web, landing pages y sistemas web personalizados para negocios que quieren verse profesionales y facilitar el contacto con sus clientes.' },
+    data: { description: 'Recepción de WhatsApp para clínicas dentales, páginas web y sistemas a la medida para negocios en México.' },
+  },
+  {
+    path: 'dental',
+    loadComponent: () => import('./pages/dental/dental.page'),
+    title: 'Recepción al Día para clínicas dentales — Osmaritech',
+    data: { description: 'Ordena el WhatsApp de tu clínica dental: un asistente recibe al paciente y tu equipo confirma la cita desde una sola bandeja.' },
   },
   {
     path: 'servicios',
@@ -17,7 +23,7 @@ export const routes: Routes = [
     path: 'paquetes',
     loadComponent: () => import('./pages/packages/packages.page'),
     title: 'Paquetes — Osmaritech',
-    data: { description: 'Paquetes de presencia web, landing de venta, web con mantenimiento y sistemas web a medida. Sin costos ocultos.' },
+    data: { description: 'Paquetes de recepción de WhatsApp, presencia web, landing de venta, web con mantenimiento y sistemas web a medida. Sin costos ocultos.' },
   },
   {
     path: 'proyectos',

@@ -2,6 +2,24 @@ import { Package } from '../models/package.model';
 
 export const PACKAGES: Package[] = [
   {
+    id: 'recepcion-al-dia',
+    name: 'Recepción al Día',
+    tagline: 'Para clínicas dentales donde varias personas contestan el WhatsApp',
+    description: 'Ideal para clínicas que reciben más mensajes de los que alcanzan a contestar y quieren que cada paciente tenga respuesta y seguimiento.',
+    features: [
+      'Bandeja compartida para hasta 5 personas',
+      'Asistente que recibe al paciente y pregunta lo básico',
+      'Paso directo a una persona en caso de urgencia',
+      'Respuestas listas con los datos de tu clínica',
+      'Reporte mensual',
+      'Instalación, respaldos y soporte'
+    ],
+    ctaText: 'Ver cómo funciona',
+    accent: 'cyan',
+    badge: 'Nuevo',
+    link: '/dental'
+  },
+  {
     id: 'presencia-web',
     name: 'Presencia Web',
     tagline: 'Para negocios que quieren dejar de verse improvisados en internet',
