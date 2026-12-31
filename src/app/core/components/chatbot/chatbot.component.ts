@@ -2,6 +2,7 @@ import { Component, ElementRef, ViewChild, AfterViewChecked } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Analytics } from '../../analytics/analytics.service';
 import { FAQS } from '../../../data/faqs.data';
 import { SERVICES } from '../../../data/services.data';
 import { PACKAGES } from '../../../data/packages.data';
@@ -169,7 +170,7 @@ export class ChatbotComponent implements AfterViewChecked {
     }))
   ].map(entry => ({ ...entry, keywords: entry.keywords.map(normalize) }));
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private analytics: Analytics) {}
 
   ngAfterViewChecked(): void {
     if (this.messagesEl) {
@@ -224,6 +225,7 @@ export class ChatbotComponent implements AfterViewChecked {
 
   onCta(cta: ChatCta): void {
     if (cta.type === 'whatsapp') {
+      this.analytics.track('contacto-whatsapp', { origen: 'asistente' });
       window.open(cta.value, '_blank', 'noopener,noreferrer');
     } else {
       this.router.navigateByUrl(cta.value);

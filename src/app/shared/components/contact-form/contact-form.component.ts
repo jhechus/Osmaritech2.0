@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
+import { Analytics } from '../../../core/analytics/analytics.service';
 
 const EMAILJS_SERVICE_ID  = 'service_sa3g2ri';
 const EMAILJS_TEMPLATE_ID = 'template_ap9fl9i';
@@ -15,6 +16,8 @@ const EMAILJS_PUBLIC_KEY  = 'SAWRCsQMykvklf4uX';
   styleUrl: './contact-form.component.scss'
 })
 export class ContactFormComponent {
+  private readonly analytics = inject(Analytics);
+
   formData = {
     name: '',
     email: '',
@@ -61,6 +64,7 @@ export class ContactFormComponent {
     ).then(() => {
       this.submitting = false;
       this.submitted = true;
+      this.analytics.track('contacto-formulario', { servicio: this.formData.service || 'sin elegir' });
     }).catch(() => {
       this.submitting = false;
       this.error = true;
