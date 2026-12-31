@@ -5,7 +5,7 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  { path: '/dental', label: 'Clínicas', index: '◆' },
+  { path: '/recepcion', label: 'Clínicas', index: '◆' },
   { path: '/servicios', label: 'Servicios', index: '01' },
   { path: '/paquetes', label: 'Paquetes', index: '02' },
   { path: '/proyectos', label: 'Proyectos', index: '03' },
