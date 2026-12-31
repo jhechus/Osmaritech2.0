@@ -5,7 +5,7 @@ export const routes: Routes = [
     path: '',
     loadComponent: () => import('./pages/home/home.page'),
     title: 'Osmaritech — Diseño y Desarrollo Web Profesional',
-    data: { description: 'Recepción de WhatsApp para clínicas dentales, páginas web y sistemas a la medida para negocios en México.' },
+    data: { description: 'Páginas web, atención por WhatsApp y sistemas a la medida para negocios en México.' },
   },
   {
     path: 'recepcion',
