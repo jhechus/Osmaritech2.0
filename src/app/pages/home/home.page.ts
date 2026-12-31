@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Analytics } from '../../core/analytics/analytics.service';
+import { TrackDirective } from '../../core/analytics/track.directive';
 import { CHUBOT } from '../../data/projects.data';
 import { RecepcionDemoComponent } from '../../shared/components/recepcion-demo/recepcion-demo.component';
 import { MOTION, useGsap } from '../../shared/motion';
@@ -8,13 +10,15 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, IconComponent, SectionHeadingComponent, RecepcionDemoComponent, ...MOTION],
+  imports: [RouterLink, IconComponent, SectionHeadingComponent, RecepcionDemoComponent, TrackDirective, ...MOTION],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
 export default class HomePage {
   readonly project = CHUBOT;
+  /** Prueba A/B `inicio-boton`. */
+  readonly ctaLabel = inject(Analytics).expose('inicio-boton') === 'cotiza' ? 'Cotiza sin costo' : 'Hablemos de tu negocio';
 
   private readonly words = ['Páginas web', 'Atención por WhatsApp', 'Landing pages', 'Sistemas a medida', 'Automatización', 'Mantenimiento'];
   readonly marquee = [...this.words, ...this.words, ...this.words, ...this.words];

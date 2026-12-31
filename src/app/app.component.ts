@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Analytics } from './core/analytics/analytics.service';
 import { ChatbotComponent } from './core/components/chatbot/chatbot.component';
 import { WhatsappButtonComponent } from './core/components/whatsapp-button/whatsapp-button.component';
 import { MotionService } from './core/motion/motion.service';
@@ -31,5 +32,6 @@ export class AppComponent {
   constructor() {
     inject(MotionService);
     inject(SeoService).init();
+    inject(Analytics).init();
   }
 }

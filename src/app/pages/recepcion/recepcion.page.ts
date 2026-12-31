@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Analytics } from '../../core/analytics/analytics.service';
+import { TrackDirective } from '../../core/analytics/track.directive';
 import { RECEPCION, waLink } from '../../data/recepcion.data';
 import { WHATSAPP } from '../../layout/nav';
 import { RecepcionDemoComponent } from '../../shared/components/recepcion-demo/recepcion-demo.component';
@@ -9,14 +11,14 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
 
 @Component({
   selector: 'app-recepcion-page',
-  imports: [IconComponent, SectionHeadingComponent, NextPageComponent, RecepcionDemoComponent, ...MOTION],
+  imports: [IconComponent, SectionHeadingComponent, NextPageComponent, RecepcionDemoComponent, TrackDirective, ...MOTION],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="container page-hero">
       <p class="eyebrow" appReveal="left"><span class="idx">◆</span>Recepción al Día</p>
       <h1 class="display" appSplitWords>Que ningún cliente se quede esperando <em>en tu WhatsApp.</em></h1>
       <p class="lead" appReveal [revealDelay]="0.3">Un asistente recibe el mensaje y pregunta lo básico. Tu equipo lo ve en una sola bandeja y le da seguimiento.</p>
-      <a class="btn" [href]="r.demoLink" target="_blank" rel="noopener" appReveal [revealDelay]="0.4"><app-icon name="whatsapp" [size]="18" /> Pedir una demostración</a>
+      <a class="btn" [href]="r.demoLink" target="_blank" rel="noopener" appReveal [revealDelay]="0.4" track="contacto-whatsapp" [trackData]="{ origen: 'recepcion-inicio' }"><app-icon name="whatsapp" [size]="18" /> {{ ctaLabel }}</a>
     </header>
 
     <div class="container"><app-recepcion-demo /></div>
@@ -53,7 +55,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
           <ul>
             @for (p of r.pilot.points; track p) { <li><app-icon name="check" [size]="16" /> {{ p }}</li> }
           </ul>
-          <a class="btn" [href]="r.demoLink" target="_blank" rel="noopener">Quiero ser negocio piloto <app-icon name="arrow" [size]="16" /></a>
+          <a class="btn" [href]="r.demoLink" target="_blank" rel="noopener" track="contacto-whatsapp" [trackData]="{ origen: 'recepcion-precio' }">Quiero ser negocio piloto <app-icon name="arrow" [size]="16" /></a>
         </article>
         <article class="price card" data-reveal-item>
           <h3>Precio normal</h3>
@@ -77,7 +79,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
 
     <section class="section container contact" id="contacto-negocio">
       <app-section-heading index="05" eyebrow="Contacto" lead="Se abre WhatsApp con el mensaje escrito y tú decides si lo envías. Esta página no guarda lo que escribes.">Cuéntanos cómo <em>contestan hoy.</em></app-section-heading>
-      <form class="card" (submit)="$event.preventDefault()">
+      <form class="card" data-privado (submit)="$event.preventDefault()">
         <label for="negocio">Nombre de tu negocio<input id="negocio" autocomplete="organization" [value]="business()" (input)="business.set($any($event.target).value)" /></label>
         <label for="personas">¿Cuántas personas contestan?
           <select id="personas" (change)="people.set($any($event.target).value)">
@@ -89,7 +91,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
             @for (o of problemOptions; track o) { <option [selected]="o === problem()">{{ o }}</option> }
           </select>
         </label>
-        <a class="btn" [href]="link()" target="_blank" rel="noopener"><app-icon name="whatsapp" [size]="18" /> Abrir WhatsApp con mi mensaje</a>
+        <a class="btn" [href]="link()" target="_blank" rel="noopener" track="contacto-whatsapp" [trackData]="{ origen: 'recepcion-formulario' }"><app-icon name="whatsapp" [size]="18" /> Abrir WhatsApp con mi mensaje</a>
         <p class="small">O escribe directo al {{ wa.number }}. Servicio independiente, sin afiliación con WhatsApp ni Meta.</p>
       </form>
     </section>
@@ -141,6 +143,8 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
 })
 export default class RecepcionPage {
   readonly r = RECEPCION;
+  /** Prueba A/B `recepcion-boton`. */
+  readonly ctaLabel = inject(Analytics).expose('recepcion-boton') === 'mi-negocio' ? 'Verlo con mi negocio' : 'Pedir una demostración';
   readonly wa = WHATSAPP;
   readonly peopleOptions = ['Solo yo', '2 o 3', '4 o más'];
   readonly problemOptions = ['Contestar rápido', 'Saber quién atendió a quién', 'Dar seguimiento a quien no compró', 'Contestar fuera de horario'];
