@@ -15,41 +15,85 @@
   <div class="container hero-demo"><app-recepcion-demo kind="general" /></div>
 </section>
 
-<!-- ============ SOLUCIONES ============ -->
+<!-- ============ MARQUESINA ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    @for (w of marquee; track $index) {
+      <span class="m-item">{{ w }} <i>◆</i></span>
+    }
+  </div>
+</div>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="section container problem">
+  <p class="display scrub" appSplitWords="scrub">Un cliente que no te encuentra, o que escribe y no recibe respuesta, busca en otro lado.</p>
+  <div class="problem-cards">
+    @for (b of bad; track b) {
+      <div class="p-card bad card"><app-icon name="close" [size]="18" /><span>{{ b }}</span><i class="line"></i></div>
+    }
+    <div class="p-card good card"><app-icon name="check" [size]="18" /><span>Una página clara y un WhatsApp que sí contesta</span></div>
+  </div>
+</section>
+
+<!-- ============ SOLUCIONES (índice) ============ -->
 <section class="section container" id="soluciones">
-  <h2 class="display title" appSplitWords>¿Qué necesita tu negocio <em>hoy?</em></h2>
-  <div class="solutions" appReveal="up" [revealStagger]="0.1">
-    @for (s of solutions; track s.title) {
-      <a class="solution card tilt" [routerLink]="s.link" [fragment]="s.fragment" appTilt="6" data-reveal-item>
-        <span class="s-icon"><app-icon [name]="s.icon" [size]="26" /></span>
-        <h3 class="display">{{ s.title }}</h3>
-        <p>{{ s.text }}</p>
-        <span class="go">{{ s.cta }} <app-icon name="arrow" [size]="16" /></span>
+  <app-section-heading index="01" eyebrow="Qué hacemos">¿Qué necesita tu negocio <em>hoy?</em></app-section-heading>
+  <nav class="index" appReveal [revealStagger]="0.08" aria-label="Soluciones">
+    @for (s of solutions; track s.title; let i = $index) {
+      <a class="index-row" [routerLink]="s.link" [fragment]="s.fragment" data-reveal-item>
+        <span class="mono idx">{{ (i + 1).toString().padStart(2, '0') }}</span>
+        <span class="display title">{{ s.title }}</span>
+        <span class="text">{{ s.text }}</span>
+        <span class="go"><app-icon name="arrow" [size]="18" /></span>
       </a>
+    }
+  </nav>
+</section>
+
+<!-- ============ PROYECTO DESTACADO ============ -->
+<section class="section container project">
+  <div class="project-copy">
+    <app-section-heading index="02" eyebrow="Proyecto destacado" lead="Un equipo de asistentes con inteligencia artificial. Les encargas una tarea desde tu celular y nada sale sin tu aprobación.">De la idea a un sistema <em>que trabaja solo.</em></app-section-heading>
+    <a routerLink="/proyectos/chubot" class="btn btn-ghost" appReveal>Ver caso Chubot <app-icon name="arrow" [size]="16" /></a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-shot browser" appTilt="6">
+      <div class="browser-bar"><i></i><i></i><i></i><span>chubot · oficina virtual</span></div>
+      <img [src]="project.cover.src" [alt]="project.cover.alt" width="1689" height="1217" loading="lazy" />
+    </div>
+    <span class="float-chip c1"><app-icon name="whatsapp" [size]="15" /> Tareas desde tu celular</span>
+    <span class="float-chip c2"><app-icon name="users" [size]="15" /> Trabajan en equipo</span>
+    <span class="float-chip c3"><app-icon name="check" [size]="15" /> Tú apruebas todo</span>
+
+    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+      <text><textPath href="#circ">OSMARITECH · WEB · SISTEMAS · IA · </textPath></text>
+      <image href="osmaritech_logo.png" x="55" y="55" width="90" height="90" />
+    </svg>
+  </div>
+
+  <div class="metrics">
+    @for (m of project.metrics; track m.label) {
+      <div class="metric"><strong class="display" [appCounter]="m.value" [counterSuffix]="m.suffix ?? ''">{{ m.value }}{{ m.suffix }}</strong><span class="mono">{{ m.label }}</span></div>
     }
   </div>
 </section>
 
-<!-- ============ PROYECTO ============ -->
-<section class="section container">
-  <a class="feature card" routerLink="/proyectos/chubot" appReveal="up">
-    <div class="feature-shot"><img [src]="project.cover.src" [alt]="project.cover.alt" width="1689" height="1217" loading="lazy" /></div>
-    <div class="feature-body">
-      <p class="muted">Un proyecto nuestro</p>
-      <h2 class="display">{{ project.name }}, <em>un equipo de asistentes con IA.</em></h2>
-      <p class="soft">Les encargas una tarea desde tu celular, la hacen entre todos y nada sale sin tu aprobación.</p>
-      <span class="go">Ver el proyecto <app-icon name="arrow" [size]="16" /></span>
-    </div>
-  </a>
-</section>
-
 <!-- ============ PROCESO ============ -->
 <section class="section container last">
-  <h2 class="display title" appSplitWords>Empezar es <em>sencillo.</em></h2>
-  <ol class="steps" appReveal [revealStagger]="0.12">
-    @for (s of steps; track s.title) {
-      <li data-reveal-item><h3 class="display">{{ s.title }}</h3><p>{{ s.text }}</p></li>
-    }
-  </ol>
-  <a routerLink="/proceso" class="go more">Ver el proceso completo <app-icon name="arrow" [size]="16" /></a>
+  <app-section-heading index="03" eyebrow="Proceso">Empezar es <em>sencillo.</em></app-section-heading>
+  <div class="steps">
+    <div class="steps-line" aria-hidden="true"><span></span></div>
+    <ol class="steps-list" appReveal [revealStagger]="0.12">
+      @for (s of steps; track s.title) {
+        <li data-reveal-item>
+          <span class="s-dot"><app-icon [name]="s.icon" [size]="20" /></span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+  <a routerLink="/proceso" class="btn btn-ghost more" appReveal>Ver el proceso completo <app-icon name="arrow" [size]="16" /></a>
 </section>
