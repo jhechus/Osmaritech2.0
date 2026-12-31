@@ -20,7 +20,7 @@
 a:hover > .go app-icon, a:hover .feature-body .go app-icon, a.go:hover app-icon { transform: translateX(5px); }
 
 /* ---------- Soluciones ---------- */
-#soluciones { scroll-margin-top: 2.5rem; } /* que el menú fijo no tape el título */
+#soluciones { padding-top: 6rem; } /* al llegar por el botón, el menú fijo no tapa el título */
 .solutions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .solution { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; min-height: 20rem; text-decoration: none; color: var(--ink); transition: border-color 0.4s; }
 .solution:hover, .feature:hover { border-color: rgb(var(--accent-rgb) / 0.5); }
