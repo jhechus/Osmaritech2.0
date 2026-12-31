@@ -17,7 +17,7 @@ export const PACKAGES: Package[] = [
     ctaText: 'Ver cómo funciona',
     accent: 'cyan',
     badge: 'Nuevo',
-    link: '/dental'
+    link: '/recepcion'
   },
   {
     id: 'presencia-web',
