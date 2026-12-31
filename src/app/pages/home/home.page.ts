@@ -5,6 +5,7 @@ import { PACKAGES } from '../../data/packages.data';
 import { PROCESS_STEPS } from '../../data/process.data';
 import { CHUBOT } from '../../data/projects.data';
 import { SERVICES } from '../../data/services.data';
+import { RecepcionDemoComponent } from '../../shared/components/recepcion-demo/recepcion-demo.component';
 import { MOTION, useGsap } from '../../shared/motion';
 import { NextPageComponent } from '../../shared/ui/cta-banner.component';
 import { IconComponent } from '../../shared/ui/icon.component';
@@ -13,7 +14,7 @@ import { ChipComponent } from '../../shared/ui/tech-chip.component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, IconComponent, SectionHeadingComponent, NextPageComponent, ChipComponent, ...MOTION],
+  imports: [RouterLink, IconComponent, SectionHeadingComponent, NextPageComponent, ChipComponent, RecepcionDemoComponent, ...MOTION],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
@@ -23,9 +24,10 @@ export default class HomePage {
   readonly benefits = BENEFITS;
   readonly featured = SERVICES.filter((s) => s.featured).slice(0, 4);
   readonly steps = PROCESS_STEPS.slice(0, 4);
-  readonly packages = PACKAGES;
+  // Recepción al Día ya abre la portada; aquí van los demás paquetes.
+  readonly packages = PACKAGES.filter((p) => !p.link);
 
-  private readonly words = ['Páginas web', 'Landing pages', 'Sistemas a medida', 'Mantenimiento', 'SEO técnico', 'Automatización', 'Hosting y SSL'];
+  private readonly words = ['Recepción de WhatsApp', 'Páginas web', 'Landing pages', 'Sistemas a medida', 'Mantenimiento', 'SEO técnico', 'Automatización', 'Hosting y SSL'];
   readonly marquee = [...this.words, ...this.words];
 
   readonly stats = [
@@ -42,26 +44,24 @@ export default class HomePage {
       if (reduced) return;
 
       // Entrada del hero.
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      gsap.from('.hero-demo', { y: 80, opacity: 0, duration: 1.2, ease: 'power4.out', delay: 0.15 });
+
+      // Entrada del bloque de páginas web.
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, scrollTrigger: { trigger: '.web-intro', start: 'top 65%', once: true } });
       tl.from('.hero-shot', { rotateX: 35, rotateY: -20, y: 120, opacity: 0, duration: 1.6 }, 0.15)
         .from('.float-chip', { scale: 0, opacity: 0, stagger: 0.12, duration: 0.8, ease: 'back.out(2)' }, 0.9)
         .from('.badge', { rotate: -120, opacity: 0, duration: 1.2 }, 0.7)
         .from('.stats > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.7);
 
-      // El navegador del hero se endereza y se aleja con el scroll.
-      gsap.to('.hero-shot', {
-        rotateX: 0,
-        rotateY: 0,
-        yPercent: -10,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.to('.hero-copy', {
-        yPercent: 20,
-        opacity: 0.15,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-      });
+      // Solo a dos columnas: en celular el texto taparía la demostración, que se toca.
+      if (matchMedia('(min-width: 901px)').matches) {
+        gsap.to('.hero-copy', {
+          yPercent: 20,
+          opacity: 0.15,
+          ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        });
+      }
 
       // Marquesina que acelera y cambia de sentido con el scroll.
       const track = el.querySelector<HTMLElement>('.marquee-track');

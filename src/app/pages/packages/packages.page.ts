@@ -22,7 +22,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
 
     <section class="container packs" appReveal="up" [revealStagger]="0.12">
       @for (p of packages; track p.id; let i = $index) {
-        <article class="pack card tilt" [id]="p.id" appTilt="5" data-reveal-item [class.hl]="p.highlighted" [attr.data-accent]="p.accent">
+        <article class="pack card tilt" [id]="p.id" appTilt="5" data-reveal-item [class.hl]="p.highlighted" [class.wide]="p.link" [attr.data-accent]="p.accent">
           <header>
             <span class="mono idx">{{ (i + 1).toString().padStart(2, '0') }}</span>
             @if (p.badge) { <span class="mono badge">{{ p.badge }}</span> }
@@ -35,7 +35,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
               <li><app-icon name="check" [size]="15" /> {{ f }}</li>
             }
           </ul>
-          <a routerLink="/contacto" class="btn" [class.btn-ghost]="!p.highlighted" appMagnetic>{{ p.ctaText }} <app-icon name="arrow" [size]="16" /></a>
+          <a [routerLink]="p.link ?? '/contacto'" class="btn" [class.btn-ghost]="!p.highlighted && !p.link" appMagnetic>{{ p.ctaText }} <app-icon name="arrow" [size]="16" /></a>
         </article>
       }
     </section>
@@ -67,6 +67,8 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
 
     .packs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
     .pack { --c: var(--accent); padding: clamp(1.75rem, 3.5vw, 2.75rem); display: flex; flex-direction: column; gap: 1rem; }
+    .pack.wide { grid-column: 1 / -1; }
+    .pack.wide ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
     .pack[data-accent='violet'] { --c: var(--pink); }
     .pack[data-accent='mint'] { --c: var(--mint); }
     .pack::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); }

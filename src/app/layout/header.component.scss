@@ -104,7 +104,7 @@
 .m-link.active .display { color: var(--accent); font-style: italic; }
 .m-foot { color: var(--muted); font-size: 0.8rem; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .links, .cta { display: none; }
   .burger { display: grid; }
 }

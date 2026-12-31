@@ -16,8 +16,9 @@ npm run build        # dist/osmaritech/browser
 | Ruta | Contenido | Animaciones destacadas |
 |---|---|---|
 | `/` | Inicio | Navegador 3D con captura real que se endereza con el scroll, marquesina que reacciona a la velocidad, tarjetas "problema" que se tachan, contadores, tilt |
+| `/dental` | Recepción al Día, servicio para clínicas dentales (contenido en `data/recepcion.data.ts`) | Demostración interactiva del chat y la bandeja |
 | `/servicios` | 10 servicios | Índice lateral sticky que resalta el servicio visible |
-| `/paquetes` | 4 paquetes + FAQ | Tarjetas con tilt, acordeón |
+| `/paquetes` | 5 paquetes + FAQ | Tarjetas con tilt, acordeón |
 | `/proyectos` | Chubot | Galería de capturas reales con parallax |
 | `/proyectos/chubot` | Caso de estudio | Chat de Telegram fijado, diagrama que se dibuja, pipeline horizontal, capas de seguridad apiladas |
 | `/proceso` | 7 pasos | Scroll horizontal fijado con barra de progreso (vertical en móvil) |

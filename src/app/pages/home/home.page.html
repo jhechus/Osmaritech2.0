@@ -1,4 +1,4 @@
-<!-- ============ HERO ============ -->
+<!-- ============ HERO: Recepción al Día ============ -->
 <section class="hero">
   <div class="hero-grid grid-bg" aria-hidden="true"></div>
   <div class="orb orb-1" aria-hidden="true"></div>
@@ -6,8 +6,35 @@
 
   <div class="container hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow" appReveal="left"><span class="idx">◆</span>Desarrollo web profesional · México</p>
-      <h1 class="display hero-title" appSplitWords>Tu negocio merece una presencia digital que <em>funcione de verdad.</em></h1>
+      <p class="eyebrow" appReveal="left"><span class="idx">◆</span>Para clínicas dentales</p>
+      <h1 class="display hero-title" appSplitWords>Que ningún paciente se quede esperando <em>en tu WhatsApp.</em></h1>
+      <p class="lead hero-lead" appReveal [revealDelay]="0.4">
+        Un asistente recibe el mensaje y pregunta lo básico. Tu equipo lo ve en una sola bandeja y confirma la cita.
+      </p>
+      <div class="hero-actions" appReveal [revealDelay]="0.55" [revealStagger]="0.1">
+        <a routerLink="/dental" class="btn" appMagnetic data-reveal-item>Ver cómo funciona <app-icon name="arrow" [size]="18" /></a>
+        <a routerLink="/" fragment="web" class="btn btn-ghost" data-reveal-item><app-icon name="layout" [size]="18" /> Busco una página web</a>
+      </div>
+    </div>
+    <app-recepcion-demo class="hero-demo" [compact]="true" />
+  </div>
+</section>
+
+<!-- ============ MARQUESINA ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    @for (w of marquee; track $index) {
+      <span class="m-item">{{ w }} <i>◆</i></span>
+    }
+  </div>
+</div>
+
+<!-- ============ PÁGINAS WEB ============ -->
+<section class="web-intro" id="web">
+  <div class="container hero-inner">
+    <div class="web-copy">
+      <p class="eyebrow" appReveal="left"><span class="idx">◆</span>También páginas web y sistemas</p>
+      <h2 class="display hero-title web-title" appSplitWords>Tu negocio merece una presencia digital que <em>funcione de verdad.</em></h2>
       <p class="lead hero-lead" appReveal [revealDelay]="0.4">
         Creamos páginas web, landing pages y sistemas personalizados para negocios que quieren generar confianza, explicar mejor lo que hacen y facilitar que sus clientes los contacten.
       </p>
@@ -20,7 +47,7 @@
     <div class="hero-visual">
       <div class="hero-shot browser" appTilt="6">
         <div class="browser-bar"><i></i><i></i><i></i><span>chubot · oficina virtual</span></div>
-        <img [src]="project.cover.src" [alt]="project.cover.alt" width="1689" height="1217" fetchpriority="high" />
+        <img [src]="project.cover.src" [alt]="project.cover.alt" width="1689" height="1217" loading="lazy" />
       </div>
 
       <span class="float-chip c1"><app-icon name="search" [size]="15" /> Te encuentran en Google</span>
@@ -42,15 +69,6 @@
     </ul>
   </div>
 </section>
-
-<!-- ============ MARQUESINA ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    @for (w of marquee; track $index) {
-      <span class="m-item">{{ w }} <i>◆</i></span>
-    }
-  </div>
-</div>
 
 <!-- ============ PROBLEMA ============ -->
 <section class="section container problem">
