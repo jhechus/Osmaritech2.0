@@ -8,7 +8,7 @@
     <h1 class="display hero-title" appSplitWords>Que te encuentren en internet y <em>nadie se quede sin respuesta.</em></h1>
     <p class="lead hero-lead" appReveal [revealDelay]="0.4">Hacemos tu página web y ordenamos el WhatsApp de tu negocio. Tú te dedicas a atender.</p>
     <div class="hero-actions" appReveal [revealDelay]="0.55" [revealStagger]="0.1">
-      <a routerLink="/contacto" class="btn" appMagnetic data-reveal-item>Hablemos de tu negocio <app-icon name="arrow" [size]="18" /></a>
+      <a routerLink="/contacto" class="btn" appMagnetic data-reveal-item track="inicio-contacto">{{ ctaLabel }} <app-icon name="arrow" [size]="18" /></a>
       <a routerLink="/" fragment="soluciones" class="btn btn-ghost" data-reveal-item>Ver qué hacemos</a>
     </div>
   </div>
@@ -40,7 +40,7 @@
   <app-section-heading index="01" eyebrow="Qué hacemos">¿Qué necesita tu negocio <em>hoy?</em></app-section-heading>
   <nav class="index" appReveal [revealStagger]="0.08" aria-label="Soluciones">
     @for (s of solutions; track s.title; let i = $index) {
-      <a class="index-row" [routerLink]="s.link" [fragment]="s.fragment" data-reveal-item>
+      <a class="index-row" [routerLink]="s.link" [fragment]="s.fragment" data-reveal-item track="inicio-solucion" [trackData]="{ solucion: s.link }">
         <span class="mono idx">{{ (i + 1).toString().padStart(2, '0') }}</span>
         <span class="display title">{{ s.title }}</span>
         <span class="text">{{ s.text }}</span>

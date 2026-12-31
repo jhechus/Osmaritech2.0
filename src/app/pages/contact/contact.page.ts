@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TrackDirective } from '../../core/analytics/track.directive';
 import { WHATSAPP } from '../../layout/nav';
 import { ContactFormComponent } from '../../shared/components/contact-form/contact-form.component';
 import { MOTION } from '../../shared/motion';
@@ -6,7 +7,7 @@ import { IconComponent } from '../../shared/ui/icon.component';
 
 @Component({
   selector: 'app-contact-page',
-  imports: [IconComponent, ContactFormComponent, ...MOTION],
+  imports: [IconComponent, ContactFormComponent, TrackDirective, ...MOTION],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="container page-hero">
@@ -19,7 +20,7 @@ import { IconComponent } from '../../shared/ui/icon.component';
 
     <section class="container layout">
       <aside class="side">
-        <a class="channel card tilt" [href]="wa.link" target="_blank" rel="noopener" appTilt="6" appReveal="left">
+        <a class="channel card tilt" [href]="wa.link" target="_blank" rel="noopener" appTilt="6" appReveal="left" track="contacto-whatsapp" [trackData]="{ origen: 'contacto' }">
           <span class="c-icon"><app-icon name="whatsapp" [size]="26" /></span>
           <span>
             <small class="mono">WhatsApp · respuesta más rápida</small>
@@ -45,7 +46,7 @@ import { IconComponent } from '../../shared/ui/icon.component';
       <div class="form card" appReveal="right">
         <h2 class="display">Cuéntanos sobre tu proyecto</h2>
         <p class="muted sub">Completa el formulario o escríbenos directo por WhatsApp. Cualquiera de las dos funciona.</p>
-        <app-contact-form />
+        <app-contact-form data-privado />
       </div>
     </section>
 
