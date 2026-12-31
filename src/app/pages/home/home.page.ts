@@ -22,7 +22,7 @@ export default class HomePage {
   readonly bad = ['Información regada entre redes y mensajes', 'Mensajes que nadie contestó', 'Clientes que se van sin preguntar'];
 
   readonly solutions = [
-    { title: 'Atender mejor por WhatsApp', text: 'Un asistente recibe a tus clientes y tu equipo contesta desde una sola bandeja. Empezamos con clínicas dentales.', link: '/recepcion', fragment: undefined },
+    { title: 'Atender mejor por WhatsApp', text: 'Un asistente recibe a tus clientes y tu equipo contesta desde una sola bandeja.', link: '/recepcion', fragment: undefined },
     { title: 'Una página web', text: 'Clara, rápida y lista para celular, para que te encuentren y te escriban.', link: '/paquetes', fragment: undefined },
     { title: 'Un sistema a tu medida', text: 'Una herramienta hecha para cómo trabajas, en lugar de hojas y mensajes sueltos.', link: '/servicios', fragment: 'sistemas-web' },
   ];

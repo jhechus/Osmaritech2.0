@@ -122,7 +122,7 @@ const STATIC_ENTRIES: KnowledgeEntry[] = [
   },
   {
     keywords: ['paquetes', 'que paquetes tienen', 'planes', 'opciones de paquete'],
-    answer: 'Tenemos 5 paquetes: Recepción al Día (para clínicas dentales), Presencia Web, Landing de Venta, Web + Mantenimiento y Sistema Web. Cada uno pensado para una necesidad distinta. Puedes ver el detalle completo de cada uno en la sección Paquetes.',
+    answer: 'Tenemos 5 paquetes: Recepción al Día (para ordenar tu WhatsApp), Presencia Web, Landing de Venta, Web + Mantenimiento y Sistema Web. Cada uno pensado para una necesidad distinta. Puedes ver el detalle completo de cada uno en la sección Paquetes.',
     cta: [{ label: 'Ver paquetes', type: 'route', value: '/paquetes' }]
   },
   {

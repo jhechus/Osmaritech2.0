@@ -4,13 +4,13 @@ export const PACKAGES: Package[] = [
   {
     id: 'recepcion-al-dia',
     name: 'Recepción al Día',
-    tagline: 'Para clínicas dentales donde varias personas contestan el WhatsApp',
-    description: 'Ideal para clínicas que reciben más mensajes de los que alcanzan a contestar y quieren que cada paciente tenga respuesta y seguimiento.',
+    tagline: 'Para negocios donde varias personas contestan el WhatsApp',
+    description: 'Ideal para negocios que reciben más mensajes de los que alcanzan a contestar y quieren que cada cliente tenga respuesta y seguimiento.',
     features: [
       'Bandeja compartida para hasta 5 personas',
-      'Asistente que recibe al paciente y pregunta lo básico',
+      'Asistente que recibe al cliente y pregunta lo básico',
       'Paso directo a una persona en caso de urgencia',
-      'Respuestas listas con los datos de tu clínica',
+      'Respuestas listas con los datos de tu negocio',
       'Reporte mensual',
       'Instalación, respaldos y soporte'
     ],
