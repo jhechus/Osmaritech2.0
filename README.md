@@ -68,7 +68,7 @@ Mismo sistema que en pulsofit: [Umami](https://umami.is) autohospedado (v3.2 o p
   - `inicio-boton`: "Hablemos de tu negocio" contra "Cotiza sin costo". Se mide con `inicio-contacto`.
   - `recepcion-boton`: "Pedir una demostración" contra "Verlo con mi clínica". Se mide con `contacto-whatsapp`, origen `recepcion-inicio`.
 - **Ver una versión**: `?ab=inicio-boton:cotiza`; `?ab=reset` regresa a la normal. Esas visitas llevan `ab_forzado`.
-- **Comparar**: Umami → Eventos → Propiedades. Divide los clics de cada versión entre sus `ab-exposicion`. Espera unas 400 exposiciones por versión antes de decidir.
+- **Comparar**: Umami → Eventos → Propiedades. Divide los clics (evento de la prueba, propiedad `ab_<prueba>`) entre las veces que se vio cada versión (evento `ab-exposicion`, propiedad `variante`). Espera unas 400 exposiciones por versión antes de decidir.
 - **Privacidad**: marca con `data-privado` todo lo que muestre o reciba datos de personas. Nunca mandes nombres, teléfonos ni mensajes en los eventos.
 
 ## Despliegue
