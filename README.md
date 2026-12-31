@@ -16,7 +16,7 @@ npm run build        # dist/osmaritech/browser
 | Ruta | Contenido | Animaciones destacadas |
 |---|---|---|
 | `/` | Inicio: mensaje general, tres soluciones, un proyecto y cómo empezar | Demostración que entra en 3D, marquesina que reacciona a la velocidad, tarjetas que se tachan, navegador 3D que se endereza con el scroll, contadores, línea de pasos |
-| `/recepcion` | Recepción al Día, servicio para clínicas dentales (contenido en `data/recepcion.data.ts`) | Demostración interactiva del chat y la bandeja |
+| `/recepcion` | Recepción al Día, servicio para ordenar el WhatsApp de un negocio (contenido en `data/recepcion.data.ts`) | Demostración interactiva del chat y la bandeja |
 | `/servicios` | 10 servicios | Índice lateral sticky que resalta el servicio visible |
 | `/paquetes` | 5 paquetes + FAQ | Tarjetas con tilt, acordeón |
 | `/proyectos` | Chubot | Galería de capturas reales con parallax |

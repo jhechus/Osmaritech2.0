@@ -66,7 +66,7 @@ const SERVICE_KEYWORDS: Record<string, string[]> = {
 };
 
 const PACKAGE_KEYWORDS: Record<string, string[]> = {
-  'recepcion-al-dia': ['clinica', 'dentista', 'dental', 'consultorio', 'pacientes', 'bandeja'],
+  'recepcion-al-dia': ['recepcion', 'bandeja', 'contestar whatsapp', 'ordenar whatsapp', 'muchos mensajes', 'clinica', 'consultorio'],
   'presencia-web': ['paquete presencia web', 'pagina informativa', 'paquete basico'],
   'landing-venta': ['paquete landing', 'paquete de venta', 'paquete para vender'],
   'web-mantenimiento': ['paquete mantenimiento', 'web mas mantenimiento', 'paquete con soporte'],
