@@ -1,46 +1,31 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, afterRenderEffect, computed, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnInit, afterRenderEffect, computed, signal, viewChild } from '@angular/core';
 
 interface Msg {
-  from: 'patient' | 'bot' | 'team';
+  from: 'client' | 'bot' | 'team';
   text: string;
 }
 interface Option {
   label: string;
   run: () => void;
 }
-type Kind = 'dental' | 'general';
 
-/** Textos de cada versión: la de clínicas (/recepcion) y la general de la portada. */
+/** Textos de la demostración. */
 const TEXT = {
-  dental: {
-    business: 'Clínica Dental Ejemplo',
-    view: 'Así lo ve tu paciente',
-    team: 'Ana, recepción',
-    answer: 'Contestar como recepción',
-    hint: 'Ejemplo con clínica, nombres y precios inventados.',
-    hello: ['Hola, ¿tienen citas esta semana?', '¡Hola! Soy el asistente de la clínica. ¿En qué te ayudo?'],
-    needs: ['Limpieza', 'Revisión', 'Ortodoncia'],
-    booked: 'Listo. Recepción revisa la agenda y te confirma por aquí.',
-    price: 'La valoración cuesta $350. El precio del tratamiento se da después de revisarte.',
-    transfer: 'Te paso con recepción.',
-  },
-  general: {
-    business: 'Negocio Ejemplo',
-    view: 'Así lo ve tu cliente',
-    team: 'Ana, de tu equipo',
-    answer: 'Contestar como tu equipo',
-    hint: 'Ejemplo con negocio, nombres y precios inventados.',
-    hello: ['Hola, ¿me pueden atender esta semana?', '¡Hola! Soy el asistente del negocio. ¿En qué te ayudo?'],
-    needs: ['Primera visita', 'Cotización', 'Seguimiento'],
-    booked: 'Listo. El equipo revisa la agenda y te confirma por aquí.',
-    price: 'La primera visita cuesta $350. Si necesitas algo especial, el equipo te cotiza.',
-    transfer: 'Te paso con una persona del equipo.',
-  },
+  business: 'Negocio Ejemplo',
+  view: 'Así lo ve tu cliente',
+  team: 'Ana, de tu equipo',
+  answer: 'Contestar como tu equipo',
+  hint: 'Ejemplo con negocio, nombres y precios inventados.',
+  hello: ['Hola, ¿me pueden atender esta semana?', '¡Hola! Soy el asistente del negocio. ¿En qué te ayudo?'],
+  needs: ['Primera visita', 'Cotización', 'Seguimiento'],
+  booked: 'Listo. El equipo revisa la agenda y te confirma por aquí.',
+  price: 'La primera visita cuesta $350. Si necesitas algo especial, el equipo te cotiza.',
+  transfer: 'Te paso con una persona del equipo.',
 } as const;
 
-type Status = 'bot' | 'pending' | 'urgent' | 'done';
+type Status = 'bot' | 'pending' | 'done';
 
-const STATUS_LABEL: Record<Status, string> = { bot: 'Con el asistente', pending: 'Por confirmar', urgent: 'Urgente', done: 'Atiende Ana' };
+const STATUS_LABEL: Record<Status, string> = { bot: 'Con el asistente', pending: 'Por confirmar', done: 'Atiende Ana' };
 
 /** Demostración de Recepción al Día: se toca el chat del cliente y se ve qué recibe el equipo. Los datos son inventados. */
 @Component({
@@ -49,11 +34,11 @@ const STATUS_LABEL: Record<Status, string> = { bot: 'Con el asistente', pending:
   template: `
     <div class="demo" role="group" aria-label="Demostración interactiva">
       <div class="phone">
-        <p class="bar">{{ t().business }}<small>{{ t().view }}</small></p>
+        <p class="bar">{{ t.business }}<small>{{ t.view }}</small></p>
         <div class="chat" #chat role="log" aria-label="Conversación" tabindex="0">
           @for (m of messages(); track $index) {
-            <p class="msg" [class.me]="m.from === 'patient'">
-              @if (m.from !== 'patient') { <b>{{ m.from === 'bot' ? 'Asistente' : t().team }}</b> }
+            <p class="msg" [class.me]="m.from === 'client'">
+              @if (m.from !== 'client') { <b>{{ m.from === 'bot' ? 'Asistente' : t.team }}</b> }
               {{ m.text }}
             </p>
           }
@@ -75,10 +60,10 @@ const STATUS_LABEL: Record<Status, string> = { bot: 'Con el asistente', pending:
         </div>
         <div class="conv extra"><strong>Jorge R.</strong><span class="tag" data-s="done">Atiende Ana</span><span class="note">¿Puedo mover mi cita al jueves?</span></div>
         <div class="conv extra"><strong>Sofía T.</strong><span class="tag" data-s="done">Atiende Luis</span><span class="note">Gracias, ahí nos vemos.</span></div>
-        <button type="button" class="confirm" [disabled]="!waiting()" (click)="confirm()">{{ t().answer }}</button>
+        <button type="button" class="confirm" [disabled]="!waiting()" (click)="confirm()">{{ t.answer }}</button>
       </div>
     </div>
-    <p class="hint">{{ t().hint }}</p>
+    <p class="hint">{{ t.hint }}</p>
   `,
   styles: `
     :host { display: block; container-type: inline-size; }
@@ -106,7 +91,6 @@ const STATUS_LABEL: Record<Status, string> = { bot: 'Con el asistente', pending:
     .note { grid-column: 1 / -1; color: #3d475e; white-space: pre-line; }
     .tag { align-self: start; padding: .15rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: #e8ecf4; color: #36405a; }
     .tag[data-s='pending'] { background: #ffe5a8; color: #5c3f00; }
-    .tag[data-s='urgent'] { background: #ffd5cf; color: #8a1c0d; }
     .tag[data-s='done'] { background: #d6f1d0; color: #1d5316; }
     .confirm { align-self: flex-start; margin-top: auto; border: 0; background: #0b4c70; color: #fff; }
     .confirm:disabled { background: #d9dfe9; color: #566079; cursor: default; }
@@ -123,8 +107,7 @@ const STATUS_LABEL: Record<Status, string> = { bot: 'Con el asistente', pending:
   `,
 })
 export class RecepcionDemoComponent implements OnInit {
-  readonly kind = input<Kind>('dental');
-  readonly t = computed(() => TEXT[this.kind()]);
+  readonly t = TEXT;
 
   readonly messages = signal<Msg[]>([]);
   readonly options = signal<Option[]>([]);
@@ -150,9 +133,9 @@ export class RecepcionDemoComponent implements OnInit {
   }
 
   reset(): void {
-    const [hello, greeting] = this.t().hello;
+    const [hello, greeting] = this.t.hello;
     this.messages.set([
-      { from: 'patient', text: hello },
+      { from: 'client', text: hello },
       { from: 'bot', text: greeting },
     ]);
     this.status.set('bot');
@@ -162,12 +145,12 @@ export class RecepcionDemoComponent implements OnInit {
       { label: 'Agendar cita', run: () => this.askNeed() },
       { label: 'Precios', run: () => this.prices() },
       { label: 'Horario', run: () => this.hours() },
-      this.kind() === 'dental' ? { label: 'Tengo mucho dolor', run: () => this.urgent() } : { label: 'Hablar con alguien', run: () => this.person('Pidió hablar con una persona.') },
+      { label: 'Hablar con alguien', run: () => this.person('Pidió hablar con una persona.') },
     ]);
   }
 
   pick(o: Option): void {
-    this.add('patient', o.label);
+    this.add('client', o.label);
     o.run();
   }
 
@@ -181,17 +164,17 @@ export class RecepcionDemoComponent implements OnInit {
     this.messages.update((m) => [...m, { from, text }]);
   }
 
-  private handOff(note: string, reply: string, status: Status = 'pending'): void {
+  private handOff(note: string, reply: string): void {
     this.options.set([]);
     this.note.set(note);
     this.reply = reply;
-    this.status.set(status);
+    this.status.set('pending');
     this.waiting.set(true);
   }
 
   private askNeed(): void {
     this.add('bot', 'Claro. ¿Qué necesitas?');
-    this.options.set(this.t().needs.map((need) => ({ label: need, run: () => this.askTime(need) })));
+    this.options.set(this.t.needs.map((need) => ({ label: need, run: () => this.askTime(need) })));
   }
 
   private askTime(need: string): void {
@@ -200,7 +183,7 @@ export class RecepcionDemoComponent implements OnInit {
       ['Mañana temprano', 'Entre semana, tarde', 'Sábado'].map((time) => ({
         label: time,
         run: () => {
-          this.add('bot', this.t().booked);
+          this.add('bot', this.t.booked);
           this.handOff(`Quiere cita: ${need}\nHorario: ${time}`, 'Hola, Laura. Soy Ana. Ya revisé la agenda y sí tenemos espacio. ¿Te lo aparto?');
         },
       })),
@@ -208,7 +191,7 @@ export class RecepcionDemoComponent implements OnInit {
   }
 
   private prices(): void {
-    this.add('bot', this.t().price);
+    this.add('bot', this.t.price);
     this.options.set([
       { label: 'Agendar cita', run: () => this.askNeed() },
       { label: 'Hablar con una persona', run: () => this.person('Preguntó precios y pidió hablar con una persona.') },
@@ -216,7 +199,7 @@ export class RecepcionDemoComponent implements OnInit {
   }
 
   private person(note: string): void {
-    this.add('bot', this.t().transfer);
+    this.add('bot', this.t.transfer);
     this.handOff(note, 'Hola, Laura. Soy Ana, ¿en qué te ayudo?');
   }
 
@@ -226,10 +209,5 @@ export class RecepcionDemoComponent implements OnInit {
       { label: 'Agendar cita', run: () => this.askNeed() },
       { label: 'Precios', run: () => this.prices() },
     ]);
-  }
-
-  private urgent(): void {
-    this.add('bot', 'Le aviso ahora mismo a recepción. Si tienes dificultad para respirar o un sangrado que no para, llama al 911.');
-    this.handOff('Dice que tiene mucho dolor. Contestar primero.', 'Hola, Laura. Soy Ana. ¿Puedes venir hoy a las 5?', 'urgent');
   }
 }

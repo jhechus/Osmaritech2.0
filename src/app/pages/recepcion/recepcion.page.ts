@@ -8,14 +8,14 @@ import { IconComponent } from '../../shared/ui/icon.component';
 import { SectionHeadingComponent } from '../../shared/ui/section-heading.component';
 
 @Component({
-  selector: 'app-dental-page',
+  selector: 'app-recepcion-page',
   imports: [IconComponent, SectionHeadingComponent, NextPageComponent, RecepcionDemoComponent, ...MOTION],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="container page-hero">
-      <p class="eyebrow" appReveal="left"><span class="idx">◆</span>Para clínicas dentales</p>
-      <h1 class="display" appSplitWords>Que ningún paciente se quede esperando <em>en tu WhatsApp.</em></h1>
-      <p class="lead" appReveal [revealDelay]="0.3">Un asistente recibe el mensaje y pregunta lo básico. Tu equipo lo ve en una sola bandeja y confirma la cita.</p>
+      <p class="eyebrow" appReveal="left"><span class="idx">◆</span>Recepción al Día</p>
+      <h1 class="display" appSplitWords>Que ningún cliente se quede esperando <em>en tu WhatsApp.</em></h1>
+      <p class="lead" appReveal [revealDelay]="0.3">Un asistente recibe el mensaje y pregunta lo básico. Tu equipo lo ve en una sola bandeja y le da seguimiento.</p>
       <a class="btn" [href]="r.demoLink" target="_blank" rel="noopener" appReveal [revealDelay]="0.4"><app-icon name="whatsapp" [size]="18" /> Pedir una demostración</a>
     </header>
 
@@ -44,7 +44,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
     </section>
 
     <section class="section container" id="precio">
-      <app-section-heading index="03" eyebrow="Precio">Precio de arranque para las <em>primeras 3 clínicas.</em></app-section-heading>
+      <app-section-heading index="03" eyebrow="Precio">Precio de arranque para los <em>primeros 3 negocios.</em></app-section-heading>
       <div class="prices" appReveal="up" [revealStagger]="0.12">
         <article class="price card hl" data-reveal-item>
           <h3>Programa piloto</h3>
@@ -53,7 +53,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
           <ul>
             @for (p of r.pilot.points; track p) { <li><app-icon name="check" [size]="16" /> {{ p }}</li> }
           </ul>
-          <a class="btn" [href]="r.demoLink" target="_blank" rel="noopener">Quiero ser clínica piloto <app-icon name="arrow" [size]="16" /></a>
+          <a class="btn" [href]="r.demoLink" target="_blank" rel="noopener">Quiero ser negocio piloto <app-icon name="arrow" [size]="16" /></a>
         </article>
         <article class="price card" data-reveal-item>
           <h3>Precio normal</h3>
@@ -67,7 +67,7 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
     </section>
 
     <section class="section container">
-      <app-section-heading index="04" eyebrow="Preguntas de clínicas">Antes de <em>decidir.</em></app-section-heading>
+      <app-section-heading index="04" eyebrow="Preguntas frecuentes">Antes de <em>decidir.</em></app-section-heading>
       <div class="faqs">
         @for (f of r.faqs; track f.question; let first = $first) {
           <details [open]="first"><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>
@@ -75,10 +75,10 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
       </div>
     </section>
 
-    <section class="section container contact" id="contacto-clinica">
+    <section class="section container contact" id="contacto-negocio">
       <app-section-heading index="05" eyebrow="Contacto" lead="Se abre WhatsApp con el mensaje escrito y tú decides si lo envías. Esta página no guarda lo que escribes.">Cuéntanos cómo <em>contestan hoy.</em></app-section-heading>
       <form class="card" (submit)="$event.preventDefault()">
-        <label for="clinica">Nombre de la clínica<input id="clinica" autocomplete="organization" [value]="clinic()" (input)="clinic.set($any($event.target).value)" /></label>
+        <label for="negocio">Nombre de tu negocio<input id="negocio" autocomplete="organization" [value]="business()" (input)="business.set($any($event.target).value)" /></label>
         <label for="personas">¿Cuántas personas contestan?
           <select id="personas" (change)="people.set($any($event.target).value)">
             @for (o of peopleOptions; track o) { <option [selected]="o === people()">{{ o }}</option> }
@@ -139,19 +139,19 @@ import { SectionHeadingComponent } from '../../shared/ui/section-heading.compone
     @media (max-width: 600px) { .three, .steps { grid-template-columns: minmax(0, 1fr); } }
   `,
 })
-export default class DentalPage {
+export default class RecepcionPage {
   readonly r = RECEPCION;
   readonly wa = WHATSAPP;
   readonly peopleOptions = ['Solo yo', '2 o 3', '4 o más'];
-  readonly problemOptions = ['Contestar rápido', 'Saber quién atendió a quién', 'Dar seguimiento a quien no agendó', 'Contestar fuera de horario'];
+  readonly problemOptions = ['Contestar rápido', 'Saber quién atendió a quién', 'Dar seguimiento a quien no compró', 'Contestar fuera de horario'];
 
-  readonly clinic = signal('');
+  readonly business = signal('');
   readonly people = signal('2 o 3');
   readonly problem = signal(this.problemOptions[0]);
   readonly link = computed(() => {
-    const name = this.clinic().trim();
+    const name = this.business().trim();
     return waLink(
-      `Hola, vi Recepción al Día. ${name ? `Mi clínica es ${name}. ` : ''}Contestan: ${this.people()}. Lo que más nos cuesta: ${this.problem().toLowerCase()}. ¿Me muestras cómo funciona?`,
+      `Hola, vi Recepción al Día. ${name ? `Mi negocio es ${name}. ` : ''}Contestan: ${this.people()}. Lo que más nos cuesta: ${this.problem().toLowerCase()}. ¿Me muestras cómo funciona?`,
     );
   });
 }

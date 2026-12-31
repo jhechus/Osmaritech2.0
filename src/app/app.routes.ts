@@ -9,9 +9,9 @@ export const routes: Routes = [
   },
   {
     path: 'recepcion',
-    loadComponent: () => import('./pages/dental/dental.page'),
-    title: 'Recepción al Día para clínicas dentales — Osmaritech',
-    data: { description: 'Ordena el WhatsApp de tu clínica dental: un asistente recibe al paciente y tu equipo confirma la cita desde una sola bandeja.' },
+    loadComponent: () => import('./pages/recepcion/recepcion.page'),
+    title: 'Recepción al Día: WhatsApp ordenado para tu negocio — Osmaritech',
+    data: { description: 'Ordena el WhatsApp de tu negocio: un asistente recibe a tus clientes y tu equipo contesta desde una sola bandeja.' },
   },
   {
     path: 'servicios',
